@@ -74,7 +74,7 @@ export default function Home({ onPick, onPhoto, onError, settings }) {
           ))}
           <form onSubmit={addCustom} className="flex">
             <label htmlFor="extra" className="sr-only">Ajouter un ingrédient</label>
-            <input id="extra" value={extra} onChange={(e) => setExtra(e.target.value)} maxLength={30} placeholder="Autre ingrédient"
+            <input id="extra" dir="auto" value={extra} onChange={(e) => setExtra(e.target.value)} maxLength={30} placeholder="Autre ingrédient"
               className="min-h-[2.25rem] w-36 rounded-l-full border border-r-0 border-dashed border-line bg-transparent px-3.5 text-sm outline-none placeholder:text-muted focus:border-accent" />
             <button type="submit" aria-label="Ajouter l'ingrédient" disabled={!extra.trim()}
               className="grid min-h-[2.25rem] w-9 place-items-center rounded-r-full border border-dashed border-line text-muted transition-colors duration-fast hover:text-ink disabled:opacity-40">

@@ -7,7 +7,7 @@ export function ThemeProvider({ children }) {
     localStorage.getItem("rc_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("rc_theme", theme);
+    try { localStorage.setItem("rc_theme", theme); } catch { /* stockage plein : le thème reste actif pour cette visite */ }
   }, [theme]);
   const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
   return <Ctx.Provider value={{ theme, toggle, setTheme }}>{children}</Ctx.Provider>;

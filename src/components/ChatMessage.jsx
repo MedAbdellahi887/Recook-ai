@@ -34,13 +34,13 @@ function Rich({ text, stream }) {
     }
     list = null;
     const h = /^#{1,4}\s+/.test(l);
-    out.push(h ? <p key={i} className="font-semibold">{inline(l.replace(/^#+\s+/, ""))}</p> : <p key={i}>{inline(l)}</p>);
+    out.push(h ? <p key={i} dir="auto" className="font-semibold">{inline(l.replace(/^#+\s+/, ""))}</p> : <p key={i} dir="auto">{inline(l)}</p>);
   });
   return out.map((b, i) => {
     if (!b.kind) return b;
     const Tag = b.kind;
     return (
-      <Tag key={`l${i}`} className={`space-y-1.5 pl-5 ${Tag === "ul" ? "list-disc" : "list-decimal"} marker:text-muted`}>
+      <Tag key={`l${i}`} dir="auto" className={`space-y-1.5 pl-5 ${Tag === "ul" ? "list-disc" : "list-decimal"} marker:text-muted`}>
         {b.items.map((it, j) => <li key={j} className="pl-1">{it}</li>)}
       </Tag>
     );
@@ -60,8 +60,8 @@ export default function ChatMessage({ msg, isLast, isFav, onFav, onCopy, onRetry
       <motion.div layout="position" initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ originX: 1, originY: 1 }} className="flex justify-end">
         <div className="max-w-[85%] rounded-lg rounded-br-sm bg-sunken px-4 py-2.5 text-[0.9375rem] leading-relaxed">
-          {msg.image && <img src={msg.image} alt="Photo jointe" className="mb-2 max-h-56 rounded-md" />}
-          {msg.text && <p className="whitespace-pre-wrap break-words">{msg.text}</p>}
+          {(msg.image || msg.thumb) && <img src={msg.image || msg.thumb} alt="Photo jointe" className={`mb-2 rounded-md ${msg.image ? "max-h-56" : "max-h-32"}`} />}
+          {msg.text && <p dir="auto" className="whitespace-pre-wrap break-words">{msg.text}</p>}
         </div>
       </motion.div>
     );
@@ -71,7 +71,12 @@ export default function ChatMessage({ msg, isLast, isFav, onFav, onCopy, onRetry
     <motion.div layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="flex gap-3">
       <div className="hidden pt-0.5 sm:block"><BotAvatar /></div>
       <div className="min-w-0 flex-1">
-        {msg.type === "recipe" ? <RecipeCard recipe={msg} isFav={isFav} onFav={() => onFav(msg)} fresh={fresh} notify={notify} />
+        {msg.type === "stopped" ? (
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-sm text-muted">
+            <span>Réponse arrêtée.</span>
+            {isLast && <button className="btn-quiet" onClick={onRetry} disabled={busy}><RefreshCw size={16} aria-hidden="true" />Relancer</button>}
+          </div>
+        ) : msg.type === "recipe" ? <RecipeCard recipe={msg} isFav={isFav} onFav={() => onFav(msg)} fresh={fresh} notify={notify} />
           : msg.type === "error" ? (
             <motion.div className="flex items-start gap-3 rounded-md border border-danger/40 bg-danger-soft p-4 text-sm" role="alert"
               initial={fresh ? { x: 0 } : false} animate={fresh ? { x: [0, -6, 6, -4, 4, 0] } : {}} transition={{ duration: 0.4 }}>
@@ -83,7 +88,7 @@ export default function ChatMessage({ msg, isLast, isFav, onFav, onCopy, onRetry
             </motion.div>
           ) : <div className="space-y-3 pt-1 text-[0.9375rem] leading-relaxed"><Rich text={msg.content} stream={fresh} /></div>}
 
-        {msg.type !== "error" && (
+        {msg.type !== "error" && msg.type !== "stopped" && (
           <motion.div className="-ml-2 mt-2 flex flex-wrap items-center gap-0.5"
             initial={fresh ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ delay: fresh ? 0.5 : 0 }}>
             <button className={action} onClick={copy} aria-live="polite">

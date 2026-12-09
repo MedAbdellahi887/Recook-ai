@@ -51,7 +51,7 @@ export default function ChatWindow({ chat }) {
         ))}
         {chat.loading && <LoadingIndicator key="loading" />}
       </AnimatePresence>
-      {!chat.busy && last?.role === "assistant" && last.type !== "error" && (
+      {!chat.busy && last?.role === "assistant" && last.type !== "error" && last.type !== "stopped" && (
         <div className="-mt-4"><FollowUps key={last.id} type={last.type} onPick={(p) => chat.send(p)} /></div>
       )}
       <div ref={end} />

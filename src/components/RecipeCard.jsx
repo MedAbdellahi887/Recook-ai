@@ -68,7 +68,7 @@ export default function RecipeCard({ recipe: r, isFav, onFav, inList = false, fr
   const reveal = (i) => (fresh ? { initial: { opacity: 0, y: 10, filter: "blur(3px)" }, animate: { opacity: 1, y: 0, filter: "blur(0px)" }, transition: { duration: 0.45, delay: 0.08 * i, ease: EASE } } : {}); // ds-allow-hardcode: framer-motion interpole des valeurs littérales (= --blur-medium)
 
   return (
-    <article className="surface overflow-hidden">
+    <article dir="auto" className="surface overflow-hidden">
       <motion.header className="p-5 sm:p-6" {...reveal(0)}>
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">

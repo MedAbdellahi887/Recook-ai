@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, ImagePlus, RotateCcw, X } from "lucide-react";
+import { ArrowUp, ImagePlus, RotateCcw, Square, X } from "lucide-react";
 import { fileToDataUrl } from "../utils/helpers";
+import { MAX_CHARS } from "../services/chatService";
 
-export default function ChatInput({ onSend, busy, onReset, onError }) {
+export default function ChatInput({ onSend, busy, onStop, onReset, onError }) {
   const [text, setText] = useState("");
   const [image, setImage] = useState(null);
   const [shots, setShots] = useState(0);
@@ -35,7 +36,7 @@ export default function ChatInput({ onSend, busy, onReset, onError }) {
             </motion.div>
           )}
           <label htmlFor="composer" className="sr-only">Votre message</label>
-          <textarea id="composer" ref={ta} rows={1} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey}
+          <textarea id="composer" ref={ta} rows={1} value={text} dir="auto" maxLength={MAX_CHARS} onChange={(e) => setText(e.target.value)} onKeyDown={onKey}
             placeholder={busy ? "ReCook prépare sa réponse..." : "Liste tes ingrédients ou pose une question..."}
             className="block max-h-[12.5rem] min-h-[3rem] w-full resize-none bg-transparent px-4 pt-3.5 text-[0.9375rem] leading-relaxed outline-none placeholder:text-muted" />
           <div className="flex items-center gap-1 p-2 pt-0">
@@ -49,6 +50,14 @@ export default function ChatInput({ onSend, busy, onReset, onError }) {
               </button>
             )}
             <span className="ml-auto hidden pr-2 text-xs text-muted sm:inline"><kbd className="font-sans">/</kbd> pour écrire · Maj + Entrée : nouvelle ligne</span>
+            {text.length > MAX_CHARS - 300 && <span className="pr-1 text-xs tabular-nums text-muted" aria-live="polite">{text.length}/{MAX_CHARS}</span>}
+            {busy && onStop ? (
+              <motion.button onClick={onStop} aria-label="Arrêter la réponse" title="Arrêter la réponse"
+                initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+                className="grid h-10 w-10 place-items-center rounded-md bg-inverse text-inverse-fg transition-transform duration-fast hover:scale-105 active:scale-95 max-sm:ml-auto">
+                <Square size={14} fill="currentColor" />
+              </motion.button>
+            ) : (
             <button onClick={submit} disabled={!canSend} aria-label="Envoyer"
               className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-md bg-accent text-accent-fg transition-colors duration-fast hover:bg-accent-hover active:scale-95 disabled:bg-line disabled:text-muted max-sm:ml-auto">
               <AnimatePresence mode="popLayout" initial={false}>
@@ -58,6 +67,7 @@ export default function ChatInput({ onSend, busy, onReset, onError }) {
                 </motion.span>
               </AnimatePresence>
             </button>
+            )}
           </div>
         </div>
       </div>

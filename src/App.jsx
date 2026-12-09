@@ -64,13 +64,17 @@ export default function App() {
             </AnimatePresence>
           </main>
         </div>
-        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
+        <div className="pointer-events-none fixed inset-x-0 bottom-32 z-50 flex flex-col items-center gap-2 px-4" role="status" aria-live="polite">
           <AnimatePresence>
             {chat.toasts.map((t) => (
               <motion.div key={t.id} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.2 }}
                 className="flex items-center gap-2 rounded-full bg-inverse px-4 py-2.5 text-sm font-medium text-inverse-fg shadow-pop">
                 {t.type === "error" ? <CircleAlert size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
                 <span>{t.type === "error" && <span className="sr-only">Erreur : </span>}{t.text}</span>
+                {t.action && (
+                  <button className="pointer-events-auto -my-1 -mr-2 ml-1 rounded-full px-3 py-1 font-semibold underline-offset-2 hover:underline focus-visible:outline-inverse-fg"
+                    onClick={() => { t.action.run(); chat.dismiss(t.id); }}>{t.action.label}</button>
+                )}
               </motion.div>
             ))}
           </AnimatePresence>

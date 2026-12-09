@@ -34,6 +34,21 @@ export const fileToDataUrl = (file, max = 800) =>
 export const DESKTOP_QUERY = "(min-width: 64rem)";
 export const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
 
+// Miniature légère (~15 Ko) gardée dans l'historique à la place de la photo complète.
+export const makeThumb = (dataUrl, max = 240) =>
+  new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.6));
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+
 // ---------- Portions : met à l'échelle la quantité en tête d'ingrédient ----------
 const FRACS = { "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3 };
 const QTY = /^(\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])(\s*(?:à|-)\s*(\d+(?:[.,]\d+)?))?/;

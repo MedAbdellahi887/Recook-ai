@@ -11,7 +11,7 @@ export default function Chat({ chat }) {
         {has ? <ChatWindow chat={chat} />
           : <Home onPick={(p) => chat.send(p)} onPhoto={(img) => chat.send("", img)} onError={onError} settings={chat.settings} />}
       </div>
-      <ChatInput onSend={chat.send} busy={chat.busy} onReset={has ? chat.resetChat : null} onError={onError} />
+      <ChatInput onSend={chat.send} busy={chat.busy} onStop={chat.stop} onReset={has ? chat.resetChat : null} onError={onError} />
     </div>
   );
 }
