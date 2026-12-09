@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Couche de jetons unique : toutes les pages lisent ces variables (canaux RGB). */
+@layer base {
+  :root {
+    --c-bg: 250 247 242;          /* papier chaud */
+    --c-surface: 255 255 255;
+    --c-sunken: 243 238 230;      /* barre latérale, zones calmes */
+    --c-line: 228 220 208;        /* filets fins */
+    --c-ink: 34 30 26;            /* texte principal, jamais #000 */
+    --c-muted: 102 94 85;         /* texte secondaire */
+    --c-accent: 194 65 12;        /* tomate rôtie : seul accent */
+    --c-accent-hover: 168 54 9;
+    --c-accent-fg: 255 255 255;
+    --c-accent-soft: 253 236 224;
+    --c-accent-ink: 154 52 18;    /* texte accentué sur fond doux */
+    --c-success: 21 128 61;
+    --c-danger: 185 28 28;
+    --c-danger-hover: 153 27 27;
+    --c-danger-fg: 255 255 255;
+    --c-danger-soft: 254 236 236;
+    --c-inverse: 34 30 26;
+    --c-inverse-fg: 250 247 242;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1.25rem;
+    --focus-ring: 2px; /* ds-allow-hardcode: définition du jeton */
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Jetons de mouvement (échelle transitions.dev). ds-allow-hardcode: définitions de jetons */
+    --duration-stagger: 40ms;  /* ds-allow-hardcode */
+    --duration-quick: 150ms;   /* ds-allow-hardcode */
+    --duration-fast: 250ms;    /* ds-allow-hardcode */
+    --duration-slow: 400ms;    /* ds-allow-hardcode */
+    --duration-very-slow: 500ms; /* ds-allow-hardcode */
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+    --distance-base: 8px;      /* ds-allow-hardcode */
+    --blur-small: 2px;         /* ds-allow-hardcode */
+    /* Bouton favori */
+    --like-fill: 150ms;        /* ds-allow-hardcode */
+    --like-pop: 350ms;         /* ds-allow-hardcode */
+    --like-pop-ease: cubic-bezier(0.34, 1.96, 0.64, 1);
+    --like-particle-dur: 600ms; /* ds-allow-hardcode */
+    --like-particle-size: 3px; /* ds-allow-hardcode */
+    --like-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Case à cocher */
+    --check-box: 150ms;        /* ds-allow-hardcode */
+    --check-draw: 350ms;       /* ds-allow-hardcode */
+    --check-uncheck: 150ms;    /* ds-allow-hardcode */
+    --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Chargement « réflexion » */
+    --think-hold: 2200ms;      /* ds-allow-hardcode */
+    --think-swap: 150ms;       /* ds-allow-hardcode */
+    --think-gap: 50ms;         /* ds-allow-hardcode */
+    --think-distance: 8px;     /* ds-allow-hardcode */
+    --think-blur: 2px;         /* ds-allow-hardcode */
+    --think-shimmer: 2000ms;   /* ds-allow-hardcode */
+    --think-ease: ease-in-out;
+    /* Apparition progressive du texte */
+    --stream-gap: 18ms;        /* ds-allow-hardcode */
+    --stream-fade: 350ms;      /* ds-allow-hardcode */
+    --stream-blur: 1px;        /* ds-allow-hardcode */
+    --stream-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: light;
+  }
+  .dark {
+    --c-bg: 22 20 18;
+    --c-surface: 32 29 26;
+    --c-sunken: 27 25 22;
+    --c-line: 56 51 46;
+    --c-ink: 240 235 228;
+    --c-muted: 168 159 148;
+    --c-accent: 251 146 60;
+    --c-accent-hover: 253 170 100;
+    --c-accent-fg: 31 17 6;
+    --c-accent-soft: 61 38 22;
+    --c-accent-ink: 253 186 116;
+    --c-success: 74 222 128;
+    --c-danger: 248 113 113;
+    --c-danger-hover: 252 150 150;
+    --c-danger-fg: 31 10 10;
+    --c-danger-soft: 60 26 26;
+    --c-inverse: 240 235 228;
+    --c-inverse-fg: 22 20 18;
+    color-scheme: dark;
+  }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  ::selection { background: rgb(var(--c-accent) / 0.25); }
+  :focus-visible { outline: var(--focus-ring) solid rgb(var(--c-accent)); outline-offset: var(--focus-ring); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .surface { @apply rounded-lg border border-line bg-surface; }
+  .icon-btn {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-md text-muted transition-colors duration-fast ease-out
+      hover:bg-sunken hover:text-ink active:bg-line disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn {
+    @apply inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold
+      transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-primary { @apply btn bg-accent text-accent-fg hover:bg-accent-hover active:bg-accent-hover; }
+  .btn-quiet { @apply btn border border-line bg-surface text-ink hover:bg-sunken active:bg-line; }
+  .btn-danger { @apply btn bg-danger text-danger-fg hover:bg-danger-hover active:bg-danger-hover; }
+  .btn-danger-quiet { @apply btn border border-danger/40 text-danger hover:bg-danger-soft active:bg-danger-soft; }
+  .input {
+    @apply min-h-[2.75rem] w-full rounded-md border border-line bg-surface px-3 text-sm text-ink outline-none transition-colors duration-fast
+      placeholder:text-muted hover:border-muted focus:border-accent focus:ring-2 focus:ring-accent/25;
+  }
+  .chip {
+    @apply inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm text-ink
+      transition-colors duration-fast ease-out hover:border-muted active:bg-sunken
+      aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent-ink
+      aria-checked:border-accent aria-checked:bg-accent-soft aria-checked:text-accent-ink;
+  }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.08em] text-muted; }
+}
+
+/* ---------- Transitions (transitions.dev, couleurs branchées sur nos jetons) ---------- */
+
+/* Favori : remplissage + rebond + éclats */
+.t-like { position: relative; }
+.t-like-heart { color: currentColor; transition: color var(--like-fill) var(--like-ease); }
+.t-like-heart path {
+  fill: transparent; stroke: currentColor;
+  transition: fill var(--like-fill) var(--like-ease), stroke var(--like-fill) var(--like-ease);
+}
+.t-like[data-liked="true"] .t-like-heart { color: rgb(var(--c-accent)); }
+.t-like[data-liked="true"] .t-like-heart path { fill: currentColor; }
+.t-like-icon { display: grid; place-items: center; }
+.t-like[data-liked="true"] .t-like-icon { animation: t-like-pop var(--like-pop) var(--like-pop-ease); }
+@keyframes t-like-pop { 0% { transform: scale(1); } 30% { transform: scale(0.82); } 100% { transform: scale(1); } }
+.t-like-particles { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; color: rgb(var(--c-accent)); }
+.t-like-particles i {
+  position: absolute;
+  left: calc(var(--like-particle-size) * var(--psize, 1) / -2);
+  top: calc(var(--like-particle-size) * var(--psize, 1) / -2);
+  width: calc(var(--like-particle-size) * var(--psize, 1));
+  height: calc(var(--like-particle-size) * var(--psize, 1));
+  border-radius: 50%; background: currentColor; opacity: 0;
+}
+@keyframes t-like-burst {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  20%  { opacity: 1; transform: translate(calc(var(--px) * 0.25), calc(var(--py) * 0.25)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(var(--p-end-scale, 0.6)); }
+}
+.t-like.is-bursting .t-like-particles i {
+  animation: t-like-burst var(--pdur, var(--like-particle-dur)) ease-out var(--pdelay, 0ms) forwards;
+}
+
+/* Case à cocher : remplissage puis tracé de la coche */
+.t-check {
+  transition: background var(--check-box) var(--check-ease), border-color var(--check-box) var(--check-ease), box-shadow var(--check-box) var(--check-ease);
+}
+.t-check svg path {
+  stroke-dasharray: var(--check-len, 15);
+  stroke-dashoffset: var(--check-len, 15);
+  transition: stroke-dashoffset var(--check-uncheck) var(--check-ease);
+}
+.t-check[aria-checked="true"] svg path, .t-check[aria-pressed="true"] svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--check-draw) var(--check-ease);
+}
+
+/* Réflexion : reflet qui balaie + changement de ligne */
+.t-think { position: relative; display: inline-block; }
+.t-think-sizer { display: block; visibility: hidden; white-space: nowrap; }
+.t-think-text {
+  position: absolute; top: 0; left: 0; right: 0; display: block;
+  color: rgb(var(--c-muted)); white-space: nowrap;
+  transform: translateY(0); filter: blur(0); opacity: 1;
+  transition: transform var(--think-swap) var(--think-ease), filter var(--think-swap) var(--think-ease), opacity var(--think-swap) var(--think-ease);
+  will-change: transform, filter, opacity;
+}
+.t-think-text::before {
+  content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(90deg, transparent 0%, transparent 40%, rgb(var(--c-ink)) 50%, transparent 60%, transparent 100%);
+  background-size: 400% 100%; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: t-think-shimmer var(--think-shimmer) linear infinite;
+}
+@keyframes t-think-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+.t-think-text.is-exit { transform: translateY(calc(var(--think-distance) * -1)); filter: blur(var(--think-blur)); opacity: 0; }
+.t-think-text.is-enter-start { transition: none; transform: translateY(var(--think-distance)); filter: blur(var(--think-blur)); opacity: 0; }
+
+/* Texte qui apparaît mot à mot */
+.t-stream-w { opacity: 0; filter: blur(var(--stream-blur)); transition: opacity var(--stream-fade) var(--stream-ease), filter var(--stream-fade) var(--stream-ease); }
+.t-stream-w.is-in { opacity: 1; filter: blur(0); }
+
+/* Petit rebond au choix d'une puce */
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { animation: t-pop var(--duration-fast) var(--ease-bounce); }
+@keyframes t-pop { 0% { transform: scale(1); } 40% { transform: scale(0.94); } 100% { transform: scale(1); } }
+
+/* Minuteur en cours */
+.t-timer-run { animation: t-timer-pulse var(--think-shimmer) ease-in-out infinite; }
+@keyframes t-timer-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.35); } 50% { box-shadow: 0 0 0 var(--distance-base) rgb(var(--c-accent) / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-like-icon, .t-like-particles i { animation: none !important; }
+  .t-check, .t-check svg path { transition: none !important; }
+  .t-think-text { transition: none !important; transform: none !important; filter: none !important; }
+  .t-think-text::before { display: none !important; }
+  .t-stream-w { transition: none !important; filter: none !important; opacity: 1 !important; }
+  .chip, .t-timer-run { animation: none !important; }
+}
