@@ -44,12 +44,13 @@ export default function Home({ onPick, onPhoto, onError, settings }) {
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pb-10 pt-8 sm:pt-14">
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
-        <p className="eyebrow">{greeting()}, {settings.name || "Chef"}</p>
-        <h1 className="mt-3 max-w-[18ch] font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+      <motion.div className="relative" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
+        <div className="t-glow" aria-hidden="true" />
+        <p className="eyebrow relative">{greeting()}, {settings.name || "Chef"}</p>
+        <h1 className="relative mt-3 max-w-[18ch] font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
           Qu'est-ce qui traîne dans ton frigo ?
         </h1>
-        <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-muted">
+        <p className="relative mt-4 max-w-[52ch] text-base leading-relaxed text-muted">
           Choisis ce que tu as sous la main, ReCook te propose une recette pour ne rien jeter.
         </p>
       </motion.div>

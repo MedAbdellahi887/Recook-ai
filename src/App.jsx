@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { CircleAlert, Check } from "lucide-react";
 import { useChat } from "./hooks/useChat";
 import { isDemo } from "./services/chatService";
+import { useTheme } from "./context/ThemeContext";
 import { isDesktop } from "./utils/helpers";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
@@ -21,6 +22,7 @@ export default function App() {
   const chat = useChat();
   const loc = useLocation();
   const nav = useNavigate();
+  const { toggle: toggleTheme } = useTheme();
   const [open, setOpen] = useState(isDesktop);
 
   useEffect(() => {
@@ -35,11 +37,12 @@ export default function App() {
     const onKey = (e) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); chat.newChat(); nav("/"); focusComposer(); }
+      else if (e.key === "D" && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) { e.preventDefault(); toggleTheme(); }
       else if (e.key === "/" && !typing) { e.preventDefault(); if (loc.pathname !== "/") nav("/"); focusComposer(); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [chat, nav, loc.pathname]);
+  }, [chat, nav, loc.pathname, toggleTheme]);
 
   return (
     <MotionConfig reducedMotion="user">

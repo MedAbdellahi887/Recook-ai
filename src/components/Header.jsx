@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { Moon, PanelLeft, Sun } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { PanelLeft } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { checkHealth, isDemo } from "../services/chatService";
 
 const TITLES = { "/recipes": "Mes recettes", "/favorites": "Favoris", "/settings": "Paramètres" };
@@ -28,7 +27,6 @@ function Status() {
 }
 
 export default function Header({ open, onMenu, chat }) {
-  const { theme, toggle } = useTheme();
   const { pathname } = useLocation();
   const title = TITLES[pathname] || chat.active?.title || "Nouvelle conversation";
   return (
@@ -40,14 +38,7 @@ export default function Header({ open, onMenu, chat }) {
       )}
       <p className="min-w-0 flex-1 truncate px-2 text-sm font-semibold">{title}</p>
       <Status />
-      <button className="icon-btn" onClick={toggle} aria-label={theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span key={theme} initial={{ rotate: -90, scale: 0.5, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0.5, opacity: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </motion.span>
-        </AnimatePresence>
-      </button>
+      <ThemeToggle />
     </header>
   );
 }

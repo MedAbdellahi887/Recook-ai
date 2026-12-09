@@ -4,7 +4,8 @@
 
 /* Couche de jetons unique : toutes les pages lisent ces variables (canaux RGB). */
 @layer base {
-  :root {
+  /* .theme-light / .theme-dark : mêmes jetons, pour les aperçus de thème dans les paramètres */
+  :root, .theme-light {
     --c-bg: 250 247 242;          /* papier chaud */
     --c-surface: 255 255 255;
     --c-sunken: 243 238 230;      /* barre latérale, zones calmes */
@@ -67,7 +68,7 @@
     --stream-ease: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
   }
-  .dark {
+  .dark, .theme-dark {
     --c-bg: 22 20 18;
     --c-surface: 32 29 26;
     --c-sunken: 27 25 22;
@@ -209,4 +210,32 @@
   .t-think-text::before { display: none !important; }
   .t-stream-w { transition: none !important; filter: none !important; opacity: 1 !important; }
   .chip, .t-timer-run { animation: none !important; }
+}
+
+/* ---------- Changement de thème ---------- */
+
+/* Dévoilement circulaire depuis le bouton cliqué (View Transitions API). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: t-theme-reveal var(--duration-very-slow) var(--ease-smooth-out); }
+@keyframes t-theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x) var(--vt-y)); }
+  to   { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
+}
+
+/* Repli sans View Transitions : fondu des couleurs le temps du changement. */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color var(--duration-slow) var(--ease-smooth-out), border-color var(--duration-slow) var(--ease-smooth-out),
+    color var(--duration-slow) var(--ease-smooth-out), fill var(--duration-slow) var(--ease-smooth-out) !important;
+}
+
+/* Lueur chaude derrière le titre d'accueil, seulement en mode sombre. */
+.t-glow { position: absolute; pointer-events: none; inset: -40% -20% auto; height: 140%; opacity: 0;
+  background: radial-gradient(closest-side, rgb(var(--c-accent) / 0.16), transparent);
+  transition: opacity var(--duration-very-slow) var(--ease-smooth-out); }
+.dark .t-glow { opacity: 1; animation: t-glow-breathe calc(var(--think-shimmer) * 4) ease-in-out infinite; }
+@keyframes t-glow-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none !important; }
+  .dark .t-glow { animation: none !important; }
 }
