@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "functions": {
+    "api/index.py": { "includeFiles": "backend/**", "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

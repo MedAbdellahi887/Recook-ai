@@ -89,7 +89,7 @@ export default function Settings({ chat }) {
               render={(o) => (o === "light" ? <><Sun size={16} aria-hidden="true" />Clair</> : <><Moon size={16} aria-hidden="true" />Sombre</>)} />
           </Row>
           <Row title="Serveur" hint={isDemo ? "Aucun serveur configuré : mode démonstration." : undefined}>
-            <p className="break-all font-mono text-sm text-muted">{isDemo ? "Non configuré" : API_URL}</p>
+            <p className="break-all font-mono text-sm text-muted">{isDemo ? "Non configuré" : API_URL || "Même domaine que le site"}</p>
           </Row>
           <Row title="Effacer mes données" hint="Supprime toutes les conversations et tous les favoris de cet appareil.">
             {!confirm ? (

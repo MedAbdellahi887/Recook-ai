@@ -1,7 +1,9 @@
 import { messageToText } from "../utils/helpers";
 
-export const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-export const isDemo = !API_URL; // Sans backend configuré : mode démonstration explicite
+const RAW_URL = (import.meta.env.VITE_API_URL || "").trim();
+// "/" = backend sur le même domaine (déploiement Vercel). Vide = mode démonstration.
+export const API_URL = RAW_URL.replace(/\/$/, "");
+export const isDemo = !RAW_URL;
 const TIMEOUT_MS = 60000;
 
 export class ChatError extends Error {
